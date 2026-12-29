@@ -1,44 +1,33 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ambilidis
 
-# Laravel E-Commerce
+Toko grocery online berbasis Laravel 13, dengan panel admin Filament. Pembayaran saat ini hanya COD.
 
-Aplikasi e-commerce sederhana berbasis Laravel dengan fitur katalog produk, keranjang belanja, dan checkout. Proyek ini menggunakan Laravel 13, Filament, Breeze, Vite, serta database SQLite untuk pengembangan lokal.
+## Menjalankan
 
-## Fitur Utama
+Butuh PHP 8.3+, Node 22, dan MySQL atau SQLite.
 
-- Halaman beranda yang menampilkan kategori aktif dan produk terbaru
-- Daftar produk dengan filter kategori dan pencarian
-- Halaman detail produk dengan daftar produk terkait
-- Keranjang belanja menggunakan session
-- Checkout hanya untuk pengguna yang terautentikasi
-- Pembuatan pesanan lengkap dengan item pesanan dan pengurangan stok produk
-- Halaman dashboard pengguna untuk melihat riwayat pesanan
-- Autentikasi akun melalui fitur standar Laravel Breeze
+```bash
+composer setup              # dependensi, .env, migrasi, storage link, build aset
+php artisan db:seed         # katalog contoh dan admin lokal
+composer dev                # server, queue, log, dan Vite
+```
 
-## Struktur Proyek
+Seeder membuat admin `atmin@mail.com` / `atmin` hanya jika `APP_ENV=local`. Di environment lain, daftar lewat toko lalu jalankan `php artisan user:make-admin email@anda.com`.
 
-- `app/Http/Controllers/StorefrontController.php` - Logika toko, termasuk katalog, keranjang, checkout, dan pesanan
-- `app/Models/Product.php` - Model produk dengan relasi kategori
-- `app/Models/Category.php` - Model kategori
-- `app/Models/Order.php` - Model pesanan dengan relasi item pesanan
-- `routes/web.php` - Rute frontend utama untuk toko dan proses checkout
-- `resources/views/storefront` - Tampilan untuk halaman toko, produk, keranjang, checkout, dan konfirmasi
+Email verifikasi masuk ke `storage/logs` selama `MAIL_MAILER=log`. Login Google butuh `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`.
 
-## Penggunaan
+## Aturan yang perlu diketahui
 
-- Buka `/` untuk melihat halaman awal toko
-- Buka `/products` untuk melihat semua produk dan menggunakan filter
-- Buka detail produk melalui `/product/{slug}`
-- Tambahkan produk ke keranjang lalu buka `/cart`
-- Login untuk mengakses `/checkout` dan menyelesaikan pesanan
-- Setelah checkout, lihat konfirmasi pesanan di `/order-confirmation/{id}`
-- Dashboard pengguna tersedia di `/dashboard`
+- Harga disimpan sebagai bilangan bulat rupiah, tanpa desimal.
+- `App\Support\Cart` hanya menyimpan jumlah per produk di session. Harga dan stok selalu dibaca dari database.
+- `App\Actions\PlaceOrder` satu-satunya tempat pesanan dibuat. Stok dikunci dan dicek di dalam transaksi.
+- `App\Actions\ChangeOrderStatus` satu-satunya tempat status pesanan berubah. Pembatalan mengembalikan stok.
+- Item pesanan menyimpan salinan nama dan harga, sehingga riwayat tetap utuh saat produk dihapus.
 
-## Teknologi yang Digunakan
+## Pemeriksaan kode
 
-- Laravel 13
-- Filament
-- Laravel Breeze
-- Vite + Tailwind CSS
-- Alpine.js
-- SQLite (untuk pengembangan)
+```bash
+composer test
+vendor/bin/pint --test
+vendor/bin/phpstan analyse
+```
