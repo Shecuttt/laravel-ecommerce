@@ -26,6 +26,11 @@ class OrdersTable
                 TextColumn::make('phone')
                     ->label('Nomor HP')
                     ->searchable(),
+                TextColumn::make('delivery_area_name')
+                    ->label('Kecamatan')
+                    ->placeholder('-')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('total_amount')
                     ->label('Total')
                     ->money('IDR', decimalPlaces: 0)

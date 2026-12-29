@@ -49,6 +49,8 @@ class DatabaseSeeder extends Seeder
             ])->save();
         }
 
+        $this->call(DeliveryAreaSeeder::class);
+
         foreach (self::CATALOG as $categoryName => [$description, $products]) {
             $category = Category::query()->firstOrCreate(
                 ['slug' => Str::slug($categoryName)],

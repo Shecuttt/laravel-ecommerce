@@ -2,11 +2,13 @@
 
 use App\Enums\OrderStatus;
 use App\Filament\Resources\Categories\Pages\EditCategory;
+use App\Filament\Resources\DeliveryAreas\Pages\CreateDeliveryArea;
 use App\Filament\Resources\Orders\Pages\EditOrder;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Models\Category;
+use App\Models\DeliveryArea;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -39,7 +41,7 @@ test('admins can open every resource', function (string $path) {
     orderFor(Product::factory()->create(), 1);
 
     $this->get("/admin/{$path}")->assertOk();
-})->with(['', 'orders', 'products', 'categories', 'users', 'products/create', 'users/create']);
+})->with(['', 'orders', 'products', 'categories', 'users', 'delivery-areas', 'delivery-areas/create', 'products/create', 'users/create']);
 
 test('the make-admin command grants access', function () {
     $user = User::factory()->create();
@@ -116,4 +118,18 @@ test('admins can create other admins but not delete themselves', function () {
     expect(User::firstWhere('email', 'budi@example.com')->is_admin)->toBeTrue();
 
     Livewire::test(EditUser::class, ['record' => $this->admin->id])->assertActionHidden(DeleteAction::class);
+});
+
+test('delivery areas need a unique name and a non-negative fee', function () {
+    DeliveryArea::factory()->create(['name' => 'Coblong']);
+
+    Livewire::test(CreateDeliveryArea::class)
+        ->fillForm(['name' => 'Coblong', 'shipping_fee' => -1])
+        ->call('create')
+        ->assertHasFormErrors(['name', 'shipping_fee'])
+        ->fillForm(['name' => 'Sukajadi', 'shipping_fee' => 0])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(DeliveryArea::firstWhere('name', 'Sukajadi'))->shipping_fee->toBe(0)->is_active->toBeTrue();
 });

@@ -24,6 +24,7 @@
                 <h4 class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Alamat Pengiriman</h4>
                 <p class="mt-1 text-sm text-foreground">{{ $order->recipient_name }}, {{ $order->phone }}</p>
                 <p class="text-sm text-foreground">{{ $order->shipping_address }}</p>
+                <p class="text-sm text-foreground">{{ $order->delivery_area_name }}</p>
             </div>
             
             <div>
@@ -40,6 +41,17 @@
                         </li>
                     @endforeach
                 </ul>
+            </div>
+
+            <div class="border-t border-border pt-4 space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-muted-foreground">Subtotal</span>
+                    <span><x-price :amount="$order->subtotal()" /></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-muted-foreground">Ongkir</span>
+                    <span><x-price :amount="$order->shipping_fee" /></span>
+                </div>
             </div>
 
             <div class="border-t border-border pt-4 flex justify-between items-center font-extrabold text-base text-foreground">

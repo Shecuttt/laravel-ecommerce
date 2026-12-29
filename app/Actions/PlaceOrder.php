@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Models\DeliveryArea;
 use App\Models\Order;
 use App\Models\User;
 use App\Support\Cart;
@@ -17,15 +18,21 @@ class PlaceOrder
 
     /**
      * @param  array{recipient_name: string, phone: string, shipping_address: string}  $shipping
-     * @param  int  $expectedTotal  Total yang dilihat pelanggan saat menekan tombol pesan.
+     * @param  int  $expectedTotal  Total termasuk ongkir yang dilihat pelanggan saat menekan tombol pesan.
      *
      * @throws ValidationException
      */
-    public function handle(User $user, array $shipping, int $expectedTotal): Order
+    public function handle(User $user, array $shipping, string $deliveryAreaId, int $expectedTotal): Order
     {
-        $order = DB::transaction(function () use ($user, $shipping, $expectedTotal) {
+        $order = DB::transaction(function () use ($user, $shipping, $deliveryAreaId, $expectedTotal) {
             $lines = $this->cart->lines(lockForUpdate: true);
-            $total = $lines->sum(fn (CartLine $line) => $line->subtotal());
+            $area = DeliveryArea::query()->active()->sharedLock()->find($deliveryAreaId);
+
+            if (! $area) {
+                $this->reject('Kecamatan yang Anda pilih sudah tidak kami layani.');
+            }
+
+            $total = $lines->sum(fn (CartLine $line) => $line->subtotal()) + $area->shipping_fee;
 
             foreach ($lines as $line) {
                 if ($line->exceedsStock()) {
@@ -34,11 +41,13 @@ class PlaceOrder
             }
 
             if ($lines->isEmpty() || $total !== $expectedTotal) {
-                $this->reject('Harga atau ketersediaan produk berubah. Periksa kembali keranjang Anda.');
+                $this->reject('Harga, ongkir, atau ketersediaan produk berubah. Periksa kembali sebelum memesan.');
             }
 
             $order = $user->orders()->create([
                 ...$shipping,
+                'delivery_area_name' => $area->name,
+                'shipping_fee' => $area->shipping_fee,
                 'total_amount' => $total,
                 'status' => OrderStatus::Pending,
                 'payment_status' => PaymentStatus::Pending,

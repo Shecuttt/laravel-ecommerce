@@ -43,6 +43,10 @@ class OrderForm
                     ->required()
                     ->maxLength(500)
                     ->columnSpanFull(),
+                TextEntry::make('delivery_area_name')
+                    ->label('Kecamatan')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
                 RepeatableEntry::make('items')
                     ->label('Produk')
                     ->schema([
@@ -52,6 +56,9 @@ class OrderForm
                     ])
                     ->columns(3)
                     ->columnSpanFull(),
+                TextEntry::make('shipping_fee')
+                    ->label('Ongkir')
+                    ->money('IDR', decimalPlaces: 0),
                 TextEntry::make('total_amount')
                     ->label('Total')
                     ->money('IDR', decimalPlaces: 0),
