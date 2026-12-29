@@ -42,36 +42,18 @@
                                         </div>
                                         <div>
                                             <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider block md:text-right">Tanggal Pemesanan</span>
-                                            <p class="text-sm font-medium text-foreground mt-0.5">{{ $order->created_at->format('d M Y') }}</p>
+                                            <p class="text-sm font-medium text-foreground mt-0.5">{{ $order->created_at->translatedFormat('d M Y') }}</p>
                                         </div>
                                         <div>
                                             <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider block md:text-right">Status Pesanan</span>
                                             <div class="mt-0.5">
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase border
-                                                    @if($order->status === 'pending') bg-amber-50 text-amber-800 border-amber-200/50
-                                                    @elseif($order->status === 'processing') bg-blue-50 text-blue-800 border-blue-200/50
-                                                    @elseif($order->status === 'shipped') bg-purple-50 text-purple-800 border-purple-200/50
-                                                    @elseif($order->status === 'delivered') bg-green-50 text-green-800 border-green-200/50
-                                                    @else bg-red-50 text-red-800 border-red-200/50 @endif">
-                                                    @if($order->status === 'pending') Menunggu
-                                                    @elseif($order->status === 'processing') Diproses
-                                                    @elseif($order->status === 'shipped') Dikirim
-                                                    @elseif($order->status === 'delivered') Diterima
-                                                    @else Dibatalkan @endif
-                                                </span>
+                                                <x-status-badge :status="$order->status" />
                                             </div>
                                         </div>
                                         <div>
                                             <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider block md:text-right">Status Pembayaran</span>
                                             <div class="mt-0.5">
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase border
-                                                    @if($order->payment_status === 'pending') bg-amber-50 text-amber-800 border-amber-200/50
-                                                    @elseif($order->payment_status === 'paid') bg-green-50 text-green-800 border-green-200/50
-                                                    @else bg-red-50 text-red-800 border-red-200/50 @endif">
-                                                    @if($order->payment_status === 'pending') Belum Bayar
-                                                    @elseif($order->payment_status === 'paid') Lunas
-                                                    @else Gagal @endif
-                                                </span>
+                                                <x-status-badge :status="$order->payment_status" />
                                             </div>
                                         </div>
                                     </div>
@@ -84,9 +66,9 @@
                                                 @foreach($order->items as $item)
                                                     <li class="py-2 flex items-center justify-between text-sm">
                                                         <span class="text-foreground">
-                                                            {{ $item->product->name }} <span class="text-muted-foreground font-medium">x{{ $item->quantity }}</span>
+                                                            {{ $item->product_name }} <span class="text-muted-foreground font-medium">x{{ $item->quantity }}</span>
                                                         </span>
-                                                        <span class="font-semibold text-foreground">${{ number_format($item->unit_price * $item->quantity, 2) }}</span>
+                                                        <span class="font-semibold text-foreground"><x-price :amount="$item->subtotal()" /></span>
                                                     </li>
                                                 @endforeach
                                             </ul>
@@ -95,13 +77,14 @@
                                         <!-- Total Info -->
                                         <div class="bg-card p-4 rounded-lg border border-border flex flex-col justify-between items-center text-center">
                                             <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Pembayaran</span>
-                                            <span class="text-2xl font-extrabold text-foreground mt-1">${{ number_format($order->total_amount, 2) }}</span>
+                                            <span class="text-2xl font-extrabold text-foreground mt-1"><x-price :amount="$order->total_amount" /></span>
                                             <span class="text-xs text-muted-foreground mt-1">Metode: COD (Bayar di Tempat)</span>
                                         </div>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
+                        <div class="mt-6">{{ $orders->links() }}</div>
                     @endif
                 </div>
             </div>

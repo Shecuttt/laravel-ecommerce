@@ -2,110 +2,65 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Nama kategori => [deskripsi, [nama produk, harga, stok]...].
      */
+    private const CATALOG = [
+        'Beras & Sembako' => ['Bahan pokok untuk stok dapur.', [
+            ['Beras Pandan Wangi 5 kg', 82000, 40],
+            ['Minyak Goreng 2 L', 38500, 60],
+            ['Gula Pasir 1 kg', 18000, 80],
+            ['Telur Ayam Negeri 1 kg', 29500, 35],
+        ]],
+        'Sayur & Buah' => ['Sayur dan buah segar.', [
+            ['Bayam Hijau 250 g', 5000, 30],
+            ['Tomat Merah 500 g', 9000, 25],
+            ['Pisang Cavendish 1 kg', 24000, 20],
+            ['Jeruk Medan 1 kg', 32000, 18],
+        ]],
+        'Bumbu Dapur' => ['Bumbu segar dan kering.', [
+            ['Bawang Merah 250 g', 12500, 45],
+            ['Bawang Putih 250 g', 11000, 45],
+            ['Cabai Rawit Merah 100 g', 8500, 0],
+        ]],
+        'Minuman' => ['Teh, kopi, susu, dan air mineral.', [
+            ['Teh Celup Isi 25', 7500, 70],
+            ['Kopi Bubuk 200 g', 21000, 50],
+            ['Susu UHT Full Cream 1 L', 19500, 48],
+        ]],
+    ];
+
     public function run(): void
     {
-        // Create Admin User if not exists
-        if (!User::where('email', 'atmin@mail.com')->exists()) {
-            User::create([
+        // Kredensial ini ada di repositori, jadi jangan pernah dibuat di production.
+        if (app()->isLocal()) {
+            User::query()->firstOrNew(['email' => 'atmin@mail.com'])->forceFill([
                 'name' => 'Admin User',
-                'email' => 'atmin@mail.com',
-                'password' => bcrypt('atmin'),
+                'password' => 'atmin',
                 'email_verified_at' => now(),
-            ]);
+                'is_admin' => true,
+            ])->save();
         }
 
-        // Seed Categories
-        $electronics = \App\Models\Category::create([
-            'name' => 'Elektronik',
-            'slug' => 'elektronik',
-            'description' => 'Gadget, perangkat pintar, dan aksesoris teknologi terbaru.',
-            'is_active' => true,
-        ]);
+        foreach (self::CATALOG as $categoryName => [$description, $products]) {
+            $category = Category::query()->firstOrCreate(
+                ['slug' => Str::slug($categoryName)],
+                ['name' => $categoryName, 'description' => $description],
+            );
 
-        $apparel = \App\Models\Category::create([
-            'name' => 'Pakaian & Mode',
-            'slug' => 'pakaian-mode',
-            'description' => 'Pakaian trendi, sepatu, dan gaya hidup modern.',
-            'is_active' => true,
-        ]);
-
-        $home = \App\Models\Category::create([
-            'name' => 'Rumah & Dapur',
-            'slug' => 'rumah-dapur',
-            'description' => 'Dekorasi indah, peralatan dapur esensial, dan pernak-pernik rumah.',
-            'is_active' => true,
-        ]);
-
-        // Seed Products
-        \App\Models\Product::create([
-            'category_id' => $electronics->id,
-            'name' => 'Headphone Nirkabel Noise-Cancelling',
-            'slug' => 'headphone-nirkabel-noise-cancelling',
-            'description' => 'Nikmati suara murni dengan headphone over-ear active noise-cancelling kami. Dilengkapi daya tahan baterai 40 jam dan pengisian daya cepat.',
-            'price' => 249.99,
-            'stock' => 15,
-            'is_active' => true,
-        ]);
-
-        \App\Models\Product::create([
-            'category_id' => $electronics->id,
-            'name' => 'Jam Tangan Pintar Minimalis',
-            'slug' => 'jam-tangan-pintar-minimalis',
-            'description' => 'Jam tangan pintar premium dengan desain ramping untuk melacak kebugaran, tidur, dan notifikasi Anda. Dilengkapi baterai tahan 7 hari.',
-            'price' => 189.50,
-            'stock' => 8,
-            'is_active' => true,
-        ]);
-
-        \App\Models\Product::create([
-            'category_id' => $apparel->id,
-            'name' => 'Mantel Katun Klasik',
-            'slug' => 'mantel-katun-klasik',
-            'description' => 'Mantel trench tahan air klasik yang dibuat dari katun organik pilihan. Sangat cocok untuk gaya berpakaian berlapis Anda.',
-            'price' => 145.00,
-            'stock' => 22,
-            'is_active' => true,
-        ]);
-
-        \App\Models\Product::create([
-            'category_id' => $apparel->id,
-            'name' => 'Sweater Rajut Premium',
-            'slug' => 'sweater-rajut-premium',
-            'description' => 'Sweater rajut dari bahan wol premium yang sangat lembut, dirancang untuk kehangatan maksimal dan daya tahan lama.',
-            'price' => 85.00,
-            'stock' => 30,
-            'is_active' => true,
-        ]);
-
-        \App\Models\Product::create([
-            'category_id' => $home->id,
-            'name' => 'Set Cangkir Kopi Keramik Matte',
-            'slug' => 'set-cangkir-kopi-keramik-matte',
-            'description' => 'Satu set berisi 4 cangkir keramik buatan tangan dengan nuansa warna alam yang hangat, dilapisi dengan lapisan matte yang halus.',
-            'price' => 34.00,
-            'stock' => 50,
-            'is_active' => true,
-        ]);
-
-        \App\Models\Product::create([
-            'category_id' => $home->id,
-            'name' => 'Lampu Meja Minimalis',
-            'slug' => 'lampu-meja-minimalis',
-            'description' => 'Lampu meja dengan cahaya hangat yang nyaman, menggunakan kaki kayu ek kokoh dan kap kaca buram. Dilengkapi kontrol peredup cahaya.',
-            'price' => 59.99,
-            'stock' => 12,
-            'is_active' => true,
-        ]);
+            foreach ($products as [$name, $price, $stock]) {
+                $category->products()->firstOrCreate(
+                    ['slug' => Str::slug($name)],
+                    ['name' => $name, 'price' => $price, 'stock' => $stock],
+                );
+            }
+        }
     }
 }

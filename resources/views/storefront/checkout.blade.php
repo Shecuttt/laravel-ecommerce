@@ -15,16 +15,24 @@
                 <form action="{{ route('checkout.store') }}" method="POST" class="space-y-6">
                     @csrf
 
+                    <input type="hidden" name="expected_total" value="{{ $total }}">
+
                     <div>
-                        <label for="name" class="block text-sm font-semibold text-muted-foreground">Nama Lengkap</label>
-                        <input type="text" id="name" value="{{ Auth::user()->name }}" disabled
-                            class="mt-1 block w-full rounded-md border-border bg-muted text-muted-foreground shadow-xs focus:border-primary focus:ring-primary sm:text-sm">
+                        <label for="recipient_name" class="block text-sm font-semibold text-muted-foreground">Nama Penerima</label>
+                        <input type="text" name="recipient_name" id="recipient_name" value="{{ old('recipient_name', Auth::user()->name) }}" required autocomplete="name"
+                            class="mt-1 block w-full rounded-md border-border bg-background shadow-xs focus:border-primary focus:ring-primary sm:text-sm @error('recipient_name') border-destructive @enderror">
+                        @error('recipient_name')
+                            <p class="mt-1 text-sm text-destructive">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-muted-foreground">Alamat Email</label>
-                        <input type="email" id="email" value="{{ Auth::user()->email }}" disabled
-                            class="mt-1 block w-full rounded-md border-border bg-muted text-muted-foreground shadow-xs focus:border-primary focus:ring-primary sm:text-sm">
+                        <label for="phone" class="block text-sm font-semibold text-muted-foreground">Nomor HP</label>
+                        <input type="tel" name="phone" id="phone" value="{{ old('phone') }}" required autocomplete="tel" placeholder="081234567890"
+                            class="mt-1 block w-full rounded-md border-border bg-background shadow-xs focus:border-primary focus:ring-primary sm:text-sm @error('phone') border-destructive @enderror">
+                        @error('phone')
+                            <p class="mt-1 text-sm text-destructive">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
@@ -38,18 +46,12 @@
                     </div>
 
                     <div class="bg-muted p-4 rounded-lg border border-border">
-                        <div class="flex items-center">
-                            <input id="dummy_payment" type="radio" checked disabled
-                                class="h-4 w-4 text-primary border-border focus:ring-primary bg-background">
-                            <label for="dummy_payment" class="ml-3 block text-sm font-bold text-foreground">
-                                Bayar di Tempat (COD) / Demo Flow
-                            </label>
-                        </div>
-                        <p class="mt-1 ml-7 text-xs text-muted-foreground">Pesanan Anda akan diproses dengan status pembayaran tertunda. Tidak memerlukan detail kartu kredit asli.</p>
+                        <p class="text-sm font-bold text-foreground">Bayar di Tempat (COD)</p>
+                        <p class="mt-1 text-sm text-muted-foreground">Bayar tunai kepada kurir saat pesanan tiba.</p>
                     </div>
 
                     <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-md text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
-                        Buat Pesanan (${{ number_format($total, 2) }})
+                        Buat Pesanan (<x-price :amount="$total" />)
                     </button>
                 </form>
             </div>
@@ -62,22 +64,18 @@
                 
                 <div class="flow-root">
                     <ul class="-my-4 divide-y divide-border">
-                        @foreach($cart as $item)
+                        @foreach($lines as $line)
                             <li class="py-4 flex">
                                 <div class="shrink-0 w-16 h-16 bg-muted rounded-md overflow-hidden flex items-center justify-center border border-border">
-                                    @if($item['image_url'])
-                                        <img src="{{ asset('storage/' . $item['image_url']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
-                                    @else
-                                        <svg class="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                                    @endif
+                                    <x-product-image :product="$line->product" class="h-full w-full" />
                                 </div>
                                 <div class="ml-4 flex-1 flex flex-col justify-between">
                                     <div class="flex items-start justify-between">
-                                        <h4 class="text-sm font-semibold text-foreground">{{ $item['name'] }}</h4>
-                                        <p class="ml-4 text-sm font-bold text-foreground">${{ number_format($item['price'] * $item['quantity'], 2) }}</p>
+                                        <h4 class="text-sm font-semibold text-foreground">{{ $line->product->name }}</h4>
+                                        <p class="ml-4 text-sm font-bold text-foreground"><x-price :amount="$line->subtotal()" /></p>
                                     </div>
                                     <div class="flex-1 flex items-end justify-between text-xs text-muted-foreground">
-                                        <p>Jumlah {{ $item['quantity'] }} @ ${{ number_format($item['price'], 2) }}</p>
+                                        <p>Jumlah {{ $line->quantity }} @ <x-price :amount="$line->product->price" /></p>
                                     </div>
                                 </div>
                             </li>
@@ -88,7 +86,7 @@
                 <div class="mt-6 border-t border-border pt-6 space-y-4">
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-muted-foreground">Subtotal</span>
-                        <span class="font-semibold">${{ number_format($total, 2) }}</span>
+                        <span class="font-semibold"><x-price :amount="$total" /></span>
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-muted-foreground">Pengiriman</span>
@@ -96,7 +94,7 @@
                     </div>
                     <div class="border-t border-border pt-4 flex items-center justify-between text-base font-extrabold text-foreground">
                         <span>Total</span>
-                        <span>${{ number_format($total, 2) }}</span>
+                        <span><x-price :amount="$total" /></span>
                     </div>
                 </div>
             </div>
