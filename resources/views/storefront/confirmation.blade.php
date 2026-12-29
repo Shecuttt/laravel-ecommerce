@@ -13,7 +13,7 @@
     <p class="text-muted-foreground mb-8">Terima kasih atas pembelian Anda. Pesanan Anda telah kami terima dan sedang dalam proses.</p>
 
     <!-- Order Info Card -->
-    <div class="bg-card border border-border rounded-xl p-6 shadow-sm text-left mb-8">
+    <div class="bg-card border border-border rounded-xl p-6 shadow-xs text-left mb-8">
         <div class="flex justify-between items-center border-b border-border pb-4 mb-4">
             <span class="font-bold text-foreground">Pesanan #{{ $order->id }}</span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase bg-accent/20 text-accent-foreground border border-accent/10">
@@ -52,7 +52,7 @@
 
     <!-- Actions -->
     <div class="flex justify-center space-x-4">
-        <a href="{{ route('products') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-semibold rounded-md text-primary-foreground bg-primary hover:bg-primary/90 transition-colors shadow-sm">
+        <a href="{{ route('products') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-semibold rounded-md text-primary-foreground bg-primary hover:bg-primary/90 transition-colors shadow-xs">
             Lanjutkan Belanja
         </a>
         <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center px-6 py-3 border border-border text-sm font-semibold rounded-md text-muted-foreground bg-card hover:bg-muted transition-colors">

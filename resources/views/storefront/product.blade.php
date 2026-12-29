@@ -61,13 +61,13 @@
                         @csrf
                         <div class="w-32">
                             <label for="quantity" class="sr-only">Jumlah</label>
-                            <div class="relative rounded-md shadow-sm">
+                            <div class="relative rounded-md shadow-xs">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-muted-foreground text-sm font-medium">Qty</span>
                                 <input type="number" name="quantity" id="quantity" min="1" max="{{ $product->stock }}" value="1"
                                     class="focus:ring-primary focus:border-primary block w-full pl-12 pr-3 py-2.5 sm:text-sm border-border bg-background rounded-md">
                             </div>
                         </div>
-                        <button type="submit" class="flex-grow inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-md text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+                        <button type="submit" class="grow inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-md text-primary-foreground bg-primary hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
                             Tambah ke Keranjang
                         </button>
                     </form>
@@ -86,7 +86,7 @@
             <h2 class="text-2xl font-extrabold text-foreground tracking-tight">Produk Terkait</h2>
             <div class="mt-8 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                 @foreach($relatedProducts as $related)
-                    <div class="group relative flex flex-col bg-card border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="group relative flex flex-col bg-card border border-border rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
                         <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden bg-muted group-hover:opacity-90 transition-opacity min-h-60 flex items-center justify-center">
                             @if($related->image_url)
                                 <img src="{{ asset('storage/' . $related->image_url) }}" alt="{{ $related->name }}" class="h-full w-full object-cover object-center">
@@ -97,7 +97,7 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="p-6 grow flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-semibold uppercase tracking-wider text-primary">
                                     {{ $related->category->name }}

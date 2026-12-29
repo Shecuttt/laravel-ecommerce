@@ -54,7 +54,7 @@
 
             <div class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
                 @forelse($products as $product)
-                    <div class="group relative flex flex-col bg-card border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="group relative flex flex-col bg-card border border-border rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
                         <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden bg-muted group-hover:opacity-90 transition-opacity min-h-60 flex items-center justify-center">
                             @if($product->image_url)
                                 <img src="{{ asset('storage/' . $product->image_url) }}" alt="{{ $product->name }}" class="h-full w-full object-cover object-center">
@@ -65,7 +65,7 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div class="p-6 grow flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-semibold uppercase tracking-wider text-primary">
                                     {{ $product->category->name }}

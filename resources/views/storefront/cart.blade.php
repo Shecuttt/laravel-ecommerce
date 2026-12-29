@@ -7,7 +7,7 @@
     <h1 class="text-3xl font-extrabold tracking-tight text-foreground mb-8">Keranjang Belanja</h1>
 
     @if(empty($cart))
-        <div class="text-center py-16 bg-card rounded-2xl border border-border p-8 shadow-sm">
+        <div class="text-center py-16 bg-card rounded-2xl border border-border p-8 shadow-xs">
             <svg class="mx-auto h-16 w-16 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
             <h2 class="mt-4 text-xl font-bold text-foreground">Keranjang belanja Anda kosong</h2>
             <p class="mt-2 text-sm text-muted-foreground">Silakan tambahkan produk ke keranjang belanja terlebih dahulu.</p>
@@ -22,15 +22,15 @@
             <!-- Cart Items -->
             <div class="lg:col-span-8 space-y-4">
                 @foreach($cart as $item)
-                    <div class="flex items-center bg-card border border-border p-4 rounded-xl shadow-sm">
-                        <div class="w-20 h-20 bg-muted rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden border border-border">
+                    <div class="flex items-center bg-card border border-border p-4 rounded-xl shadow-xs">
+                        <div class="w-20 h-20 bg-muted rounded-lg shrink-0 flex items-center justify-center overflow-hidden border border-border">
                             @if($item['image_url'])
                                 <img src="{{ asset('storage/' . $item['image_url']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
                             @else
                                 <svg class="w-8 h-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                             @endif
                         </div>
-                        <div class="ml-4 flex-grow flex flex-col sm:flex-row sm:justify-between">
+                        <div class="ml-4 grow flex flex-col sm:flex-row sm:justify-between">
                             <div>
                                 <h3 class="text-base font-bold text-foreground">{{ $item['name'] }}</h3>
                                 <p class="mt-1 text-sm text-muted-foreground">${{ number_format($item['price'], 2) }} per item</p>
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Order Summary -->
-            <div class="mt-10 lg:mt-0 lg:col-span-4 bg-card border border-border rounded-xl p-6 shadow-sm sticky top-24">
+            <div class="mt-10 lg:mt-0 lg:col-span-4 bg-card border border-border rounded-xl p-6 shadow-xs sticky top-24">
                 <h2 class="text-lg font-bold text-foreground border-b border-border pb-4">Ringkasan Pesanan</h2>
                 <div class="mt-4 space-y-4">
                     <div class="flex items-center justify-between">

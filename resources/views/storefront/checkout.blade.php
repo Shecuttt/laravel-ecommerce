@@ -9,7 +9,7 @@
     <div class="lg:grid lg:grid-cols-12 lg:gap-x-12">
         <!-- Billing / Shipping Form -->
         <div class="lg:col-span-7">
-            <div class="bg-card border border-border rounded-xl p-6 shadow-sm">
+            <div class="bg-card border border-border rounded-xl p-6 shadow-xs">
                 <h2 class="text-xl font-bold text-foreground mb-6 border-b border-border pb-4">Informasi Pengiriman</h2>
                 
                 <form action="{{ route('checkout.store') }}" method="POST" class="space-y-6">
@@ -18,20 +18,20 @@
                     <div>
                         <label for="name" class="block text-sm font-semibold text-muted-foreground">Nama Lengkap</label>
                         <input type="text" id="name" value="{{ Auth::user()->name }}" disabled
-                            class="mt-1 block w-full rounded-md border-border bg-muted text-muted-foreground shadow-sm focus:border-primary focus:ring-primary sm:text-sm">
+                            class="mt-1 block w-full rounded-md border-border bg-muted text-muted-foreground shadow-xs focus:border-primary focus:ring-primary sm:text-sm">
                     </div>
 
                     <div>
                         <label for="email" class="block text-sm font-semibold text-muted-foreground">Alamat Email</label>
                         <input type="email" id="email" value="{{ Auth::user()->email }}" disabled
-                            class="mt-1 block w-full rounded-md border-border bg-muted text-muted-foreground shadow-sm focus:border-primary focus:ring-primary sm:text-sm">
+                            class="mt-1 block w-full rounded-md border-border bg-muted text-muted-foreground shadow-xs focus:border-primary focus:ring-primary sm:text-sm">
                     </div>
 
                     <div>
                         <label for="shipping_address" class="block text-sm font-semibold text-muted-foreground">Alamat Lengkap Pengiriman</label>
                         <textarea name="shipping_address" id="shipping_address" rows="4" required
                             placeholder="Masukkan alamat pengiriman lengkap Anda di sini..."
-                            class="mt-1 block w-full rounded-md border-border bg-background shadow-sm focus:border-primary focus:ring-primary sm:text-sm @error('shipping_address') border-destructive @enderror">{{ old('shipping_address') }}</textarea>
+                            class="mt-1 block w-full rounded-md border-border bg-background shadow-xs focus:border-primary focus:ring-primary sm:text-sm @error('shipping_address') border-destructive @enderror">{{ old('shipping_address') }}</textarea>
                         @error('shipping_address')
                             <p class="mt-1 text-sm text-destructive">{{ $message }}</p>
                         @enderror
@@ -57,14 +57,14 @@
 
         <!-- Order Summary -->
         <div class="mt-10 lg:mt-0 lg:col-span-5">
-            <div class="bg-card border border-border rounded-xl p-6 shadow-sm sticky top-24">
+            <div class="bg-card border border-border rounded-xl p-6 shadow-xs sticky top-24">
                 <h2 class="text-lg font-bold text-foreground border-b border-border pb-4 mb-4">Produk dalam Pesanan</h2>
                 
                 <div class="flow-root">
                     <ul class="-my-4 divide-y divide-border">
                         @foreach($cart as $item)
                             <li class="py-4 flex">
-                                <div class="flex-shrink-0 w-16 h-16 bg-muted rounded-md overflow-hidden flex items-center justify-center border border-border">
+                                <div class="shrink-0 w-16 h-16 bg-muted rounded-md overflow-hidden flex items-center justify-center border border-border">
                                     @if($item['image_url'])
                                         <img src="{{ asset('storage/' . $item['image_url']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
                                     @else

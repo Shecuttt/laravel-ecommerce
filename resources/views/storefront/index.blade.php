@@ -6,7 +6,7 @@
 <!-- Hero Section -->
 <div class="relative overflow-hidden bg-primary text-primary-foreground py-24 sm:py-32">
     <!-- Decorative background elements -->
-    <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/95 opacity-95 z-0"></div>
+    <div class="absolute inset-0 bg-linear-to-r from-primary via-primary/90 to-primary/95 opacity-95 z-0"></div>
     <div class="absolute -top-40 -left-40 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
     
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center z-10">
@@ -68,7 +68,7 @@
 
         <div class="mt-8 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
             @forelse($products as $product)
-                <div class="group relative flex flex-col bg-card border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="group relative flex flex-col bg-card border border-border rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-shadow">
                     <div class="aspect-w-1 aspect-h-1 w-full overflow-hidden bg-muted group-hover:opacity-90 transition-opacity min-h-60 flex items-center justify-center">
                         @if($product->image_url)
                             <img src="{{ asset('storage/' . $product->image_url) }}" alt="{{ $product->name }}" class="h-full w-full object-cover object-center">
@@ -79,7 +79,7 @@
                             </div>
                         @endif
                     </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
+                    <div class="p-6 grow flex flex-col justify-between">
                         <div>
                             <span class="text-xs font-semibold uppercase tracking-wider text-primary">
                                 {{ $product->category->name }}

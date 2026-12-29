@@ -43,13 +43,13 @@
         <!-- Remember Me -->
         <div class="flex items-center justify-between">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-border bg-background text-primary shadow-sm focus:ring-primary" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-border bg-background text-primary shadow-xs focus:ring-primary" name="remember">
                 <span class="ms-2 text-sm text-muted-foreground">{{ __('Ingat saya') }}</span>
             </label>
         </div>
 
         <div>
-            <button type="submit" class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground border border-transparent rounded-md font-semibold text-sm shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+            <button type="submit" class="w-full inline-flex items-center justify-center px-4 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground border border-transparent rounded-md font-semibold text-sm shadow-xs transition-all focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary">
                 {{ __('Masuk') }}
             </button>
         </div>
@@ -57,14 +57,14 @@
 
     <!-- Divider -->
     <div class="relative flex py-5 items-center">
-        <div class="flex-grow border-t border-border"></div>
+        <div class="grow border-t border-border"></div>
         <span class="flex-shrink mx-4 text-muted-foreground text-sm">atau</span>
-        <div class="flex-grow border-t border-border"></div>
+        <div class="grow border-t border-border"></div>
     </div>
 
     <!-- Google Login Button -->
     <div class="flex items-center justify-center">
-        <a href="{{ route('auth.google.redirect') }}" class="w-full inline-flex items-center justify-center px-4 py-2.5 border border-border rounded-md shadow-sm text-sm font-semibold text-foreground bg-card hover:bg-muted focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all">
+        <a href="{{ route('auth.google.redirect') }}" class="w-full inline-flex items-center justify-center px-4 py-2.5 border border-border rounded-md shadow-xs text-sm font-semibold text-foreground bg-card hover:bg-muted focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all">
             <svg class="h-5 w-5 mr-2" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>

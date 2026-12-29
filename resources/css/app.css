@@ -1,12 +1,35 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #f5fcf9;
+  --color-foreground: #202925;
+  --color-card: #ffffff;
+  --color-primary: #1e4a3b;
+  --color-primary-foreground: #f5fcf9;
+  --color-muted: #edf3f1;
+  --color-muted-foreground: #566e66;
+  --color-accent: #d98218;
+  --color-accent-foreground: #121e1a;
+  --color-destructive: #c82333;
+  --color-border: #d2e2de;
+}
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }

@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             
             <!-- Welcome Card -->
-            <div class="bg-card border border-border overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-card border border-border overflow-hidden shadow-xs sm:rounded-lg">
                 <div class="p-6 text-foreground">
                     <h3 class="text-lg font-bold">Halo, {{ Auth::user()->name }}!</h3>
                     <p class="text-sm text-muted-foreground mt-1">Melalui dasbor ini, Anda dapat memantau riwayat pesanan Anda dan mengelola profil akun Anda.</p>
@@ -17,7 +17,7 @@
             </div>
 
             <!-- Orders History -->
-            <div class="bg-card border border-border overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-card border border-border overflow-hidden shadow-xs sm:rounded-lg">
                 <div class="p-6 text-foreground">
                     <h3 class="text-lg font-bold mb-6">Riwayat Pesanan Anda</h3>
 
