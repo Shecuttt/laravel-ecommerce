@@ -20,7 +20,7 @@ test('a new user is created with a verified email', function () {
     $this->get(route('auth.google.callback'))->assertRedirect(route('dashboard', absolute: false));
 
     $this->assertAuthenticated();
-    expect(User::sole())->google_id->toBe('google-1')->hasVerifiedEmail()->toBeTrue();
+    expect(User::sole())->google_id->toBe('google-1')->hasVerifiedEmail()->toBeTrue()->is_admin->toBeFalse();
 });
 
 test('a verified account is linked and keeps its password', function () {

@@ -3,10 +3,11 @@
 namespace App\Filament\Resources\Products\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
@@ -22,7 +23,12 @@ class ProductForm
                 TextInput::make('name')
                     ->required()
                     ->live(onBlur: true)
-                    ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
+                    ->afterStateUpdated(function (string $operation, ?string $state, Set $set): void {
+                        // URL yang sudah terbit tidak ikut berubah saat nama diedit.
+                        if ($operation === 'create') {
+                            $set('slug', Str::slug($state ?? ''));
+                        }
+                    }),
                 TextInput::make('slug')
                     ->required()
                     ->unique('products', 'slug', ignoreRecord: true),
@@ -31,14 +37,19 @@ class ProductForm
                     ->columnSpanFull(),
                 TextInput::make('price')
                     ->required()
-                    ->numeric()
-                    ->prefix('$'),
+                    ->integer()
+                    ->minValue(1)
+                    ->prefix('Rp'),
                 TextInput::make('stock')
                     ->required()
-                    ->numeric()
+                    ->integer()
+                    ->minValue(0)
                     ->default(0),
                 FileUpload::make('image_url')
                     ->image()
+                    ->disk('public')
+                    ->visibility('public')
+                    ->maxSize(2048)
                     ->directory('products'),
                 Toggle::make('is_active')
                     ->required()
