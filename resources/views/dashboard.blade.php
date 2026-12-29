@@ -78,6 +78,7 @@
                                         <div class="bg-card p-4 rounded-lg border border-border flex flex-col justify-between items-center text-center">
                                             <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Pembayaran</span>
                                             <span class="text-2xl font-extrabold text-foreground mt-1"><x-price :amount="$order->total_amount" /></span>
+                                            <span class="text-xs text-muted-foreground mt-1">Termasuk ongkir <x-price :amount="$order->shipping_fee" /></span>
                                             <span class="text-xs text-muted-foreground mt-1">Metode: COD (Bayar di Tempat)</span>
                                         </div>
                                     </div>

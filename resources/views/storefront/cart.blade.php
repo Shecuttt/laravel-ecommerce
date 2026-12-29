@@ -74,11 +74,7 @@
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-muted-foreground">Pengiriman</span>
-                        <span class="text-green-600 dark:text-green-400 font-semibold">Gratis</span>
-                    </div>
-                    <div class="border-t border-border pt-4 flex items-center justify-between text-base font-extrabold text-foreground">
-                        <span>Total</span>
-                        <span><x-price :amount="$total" /></span>
+                        <span class="text-sm text-muted-foreground">Dihitung saat checkout</span>
                     </div>
                 </div>
                 <div class="mt-6">

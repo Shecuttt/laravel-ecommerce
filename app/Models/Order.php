@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['recipient_name', 'phone', 'shipping_address', 'total_amount', 'status', 'payment_status'])]
+#[Fillable(['recipient_name', 'phone', 'shipping_address', 'delivery_area_name', 'shipping_fee', 'total_amount', 'status', 'payment_status'])]
 class Order extends Model
 {
     /** @use HasFactory<OrderFactory> */
@@ -21,10 +21,16 @@ class Order extends Model
     protected function casts(): array
     {
         return [
+            'shipping_fee' => 'integer',
             'total_amount' => 'integer',
             'status' => OrderStatus::class,
             'payment_status' => PaymentStatus::class,
         ];
+    }
+
+    public function subtotal(): int
+    {
+        return $this->total_amount - $this->shipping_fee;
     }
 
     /**

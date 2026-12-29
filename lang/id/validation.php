@@ -26,6 +26,7 @@ return [
     'unique' => ':Attribute sudah dipakai.',
 
     'attributes' => [
+        'delivery_area_id' => 'kecamatan',
         'email' => 'email',
         'name' => 'nama',
         'password' => 'kata sandi',

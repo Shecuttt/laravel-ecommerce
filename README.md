@@ -21,8 +21,9 @@ Email verifikasi masuk ke `storage/logs` selama `MAIL_MAILER=log`. Login Google 
 - Harga disimpan sebagai bilangan bulat rupiah, tanpa desimal.
 - `App\Support\Cart` hanya menyimpan jumlah per produk di session. Harga dan stok selalu dibaca dari database.
 - `App\Actions\PlaceOrder` satu-satunya tempat pesanan dibuat. Stok dikunci dan dicek di dalam transaksi.
+- Pelanggan hanya bisa memesan ke kecamatan aktif di menu Wilayah pengiriman. Tanpa wilayah aktif, checkout tertutup.
 - `App\Actions\ChangeOrderStatus` satu-satunya tempat status pesanan berubah. Pembatalan mengembalikan stok.
-- Item pesanan menyimpan salinan nama dan harga, sehingga riwayat tetap utuh saat produk dihapus.
+- Pesanan menyimpan salinan nama produk, harga, kecamatan, dan ongkir, sehingga riwayat tetap utuh saat datanya diubah atau dihapus.
 
 ## Pemeriksaan kode
 
