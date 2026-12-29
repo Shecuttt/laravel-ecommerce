@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Orders\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
+use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class OrdersTable
@@ -13,52 +14,37 @@ class OrdersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('created_at', 'desc')
             ->columns([
-                 TextColumn::make('user.name')
-                    ->sortable()
+                TextColumn::make('created_at')
+                    ->label('Tanggal')
+                    ->dateTime()
+                    ->sortable(),
+                TextColumn::make('recipient_name')
+                    ->label('Penerima')
+                    ->searchable(),
+                TextColumn::make('phone')
+                    ->label('Nomor HP')
                     ->searchable(),
                 TextColumn::make('total_amount')
-                    ->money()
+                    ->label('Total')
+                    ->money('IDR', decimalPlaces: 0)
                     ->sortable(),
                 TextColumn::make('status')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'pending' => 'warning',
-                        'processing' => 'info',
-                        'shipped' => 'primary',
-                        'delivered' => 'success',
-                        'cancelled' => 'danger',
-                        default => 'gray',
-                    })
-                    ->searchable(),
+                    ->badge(),
                 TextColumn::make('payment_status')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'pending' => 'warning',
-                        'paid' => 'success',
-                        'failed' => 'danger',
-                        default => 'gray',
-                    })
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->label('Pembayaran')
+                    ->badge(),
             ])
             ->filters([
-                //
+                SelectFilter::make('status')
+                    ->options(OrderStatus::class),
+                SelectFilter::make('payment_status')
+                    ->label('Pembayaran')
+                    ->options(PaymentStatus::class),
             ])
             ->recordActions([
                 EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

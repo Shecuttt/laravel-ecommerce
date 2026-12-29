@@ -16,7 +16,7 @@ class ProductsTable
     {
         return $table
             ->columns([
-                 TextColumn::make('category.name')
+                TextColumn::make('category.name')
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('name')
@@ -24,12 +24,13 @@ class ProductsTable
                 TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('price')
-                    ->money()
+                    ->money('IDR', decimalPlaces: 0)
                     ->sortable(),
                 TextColumn::make('stock')
                     ->numeric()
                     ->sortable(),
-                ImageColumn::make('image_url'),
+                ImageColumn::make('image_url')
+                    ->disk('public'),
                 IconColumn::make('is_active')
                     ->boolean(),
                 TextColumn::make('created_at')

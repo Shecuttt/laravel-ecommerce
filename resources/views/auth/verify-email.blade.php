@@ -23,7 +23,7 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
-            <button type="submit" class="underline text-sm text-muted-foreground hover:text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+            <button type="submit" class="underline text-sm text-muted-foreground hover:text-foreground rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary">
                 {{ __('Keluar') }}
             </button>
         </form>

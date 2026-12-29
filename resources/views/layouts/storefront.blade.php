@@ -16,13 +16,13 @@
     </head>
     <body class="font-sans antialiased text-foreground bg-background flex flex-col min-h-screen">
         <!-- Navigation -->
-        <nav x-data="{ open: false }" class="bg-card/95 backdrop-blur-md border-b border-border/80 sticky top-0 z-50 shadow-sm">
+        <nav x-data="{ open: false }" class="bg-card/95 backdrop-blur-md border-b border-border/80 sticky top-0 z-50 shadow-xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between h-16">
                     <div class="flex items-center space-x-8">
                         <a href="{{ route('home') }}" class="flex items-center space-x-2">
                             <!-- Logo Placeholder -->
-                            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-extrabold text-sm shadow-sm border border-primary/10">
+                            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-extrabold text-sm shadow-xs border border-primary/10">
                                 A
                             </div>
                             <span class="text-xl font-bold tracking-tight text-foreground">ambilidis</span>
@@ -46,9 +46,9 @@
                         </form>
 
                         <!-- Cart Icon -->
-                        <a href="{{ route('cart') }}" class="relative p-2 text-muted-foreground hover:text-primary transition-colors">
+                        <a href="{{ route('cart') }}" aria-label="Keranjang belanja" class="relative p-2 text-muted-foreground hover:text-primary transition-colors">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                            @php $cartCount = collect(session('cart', []))->sum('quantity'); @endphp
+                            @php $cartCount = app(App\Support\Cart::class)->count(); @endphp
                             @if($cartCount > 0)
                                 <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-semibold leading-none text-primary-foreground bg-primary rounded-full transform translate-x-1/2 -translate-y-1/2">{{ $cartCount }}</span>
                             @endif
@@ -64,13 +64,13 @@
                                 </form>
                             @else
                                 <a href="{{ route('login') }}" class="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors">Masuk</a>
-                                <a href="{{ route('register') }}" class="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md text-sm font-semibold transition-all shadow-sm">Daftar</a>
+                                <a href="{{ route('register') }}" class="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-md text-sm font-semibold transition-all shadow-xs">Daftar</a>
                             @endauth
                         </div>
 
                         <!-- Hamburger -->
                         <div class="-me-2 flex items-center sm:hidden">
-                            <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted focus:outline-none focus:bg-muted transition duration-150 ease-in-out">
+                            <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted focus:outline-hidden focus:bg-muted transition duration-150 ease-in-out">
                                 <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                     <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                                     <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -141,7 +141,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
                 <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-md dark:bg-green-950/20 dark:border-green-600">
                     <div class="flex">
-                        <div class="flex-shrink-0">
+                        <div class="shrink-0">
                             <svg class="h-5 w-5 text-green-500" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                             </svg>
@@ -158,7 +158,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
                 <div class="bg-destructive/10 border-l-4 border-destructive p-4 rounded-md">
                     <div class="flex">
-                        <div class="flex-shrink-0">
+                        <div class="shrink-0">
                             <svg class="h-5 w-5 text-destructive" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
                             </svg>
@@ -172,7 +172,7 @@
         @endif
 
         <!-- Main Content -->
-        <main class="flex-grow">
+        <main class="grow">
             @yield('content')
         </main>
 
@@ -185,8 +185,6 @@
                     </div>
                     <div class="flex space-x-6 text-sm text-muted-foreground">
                         <a href="{{ route('products') }}" class="hover:text-foreground transition-colors">Produk</a>
-                        <a href="#" class="hover:text-foreground transition-colors">Kebijakan Privasi</a>
-                        <a href="#" class="hover:text-foreground transition-colors">Syarat & Ketentuan</a>
                     </div>
                 </div>
             </div>

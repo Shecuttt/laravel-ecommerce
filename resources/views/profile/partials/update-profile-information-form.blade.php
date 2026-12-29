@@ -33,7 +33,7 @@
                     <p class="text-sm mt-2 text-foreground">
                         {{ __('Alamat email Anda belum diverifikasi.') }}
 
-                        <button form="send-verification" class="underline text-sm text-muted-foreground hover:text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        <button form="send-verification" class="underline text-sm text-muted-foreground hover:text-foreground rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary">
                             {{ __('Klik di sini untuk mengirim ulang email verifikasi.') }}
                         </button>
                     </p>

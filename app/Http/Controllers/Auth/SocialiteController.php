@@ -4,51 +4,68 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use GuzzleHttp\Exception\GuzzleException;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
+use Laravel\Socialite\Contracts\User as GoogleUser;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
+use Symfony\Component\HttpFoundation\RedirectResponse as SymfonyRedirectResponse;
 
 class SocialiteController extends Controller
 {
-    public function redirectToGoogle()
+    public function redirectToGoogle(): SymfonyRedirectResponse
     {
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback()
+    public function handleGoogleCallback(Request $request): RedirectResponse
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-        } catch (\Exception $e) {
-            return redirect()->route('login')->with('error', 'Google authentication failed.');
+        } catch (InvalidStateException|GuzzleException $e) {
+            report($e);
+
+            return $this->loginFailed();
         }
 
-        // Find or create user
-        $user = User::where('google_id', $googleUser->id)
-            ->orWhere('email', $googleUser->email)
-            ->first();
-
-        if ($user) {
-            // Update Google ID if not set
-            if (!$user->google_id) {
-                $user->update([
-                    'google_id' => $googleUser->id,
-                ]);
-            }
-        } else {
-            // Create user
-            $user = User::create([
-                'name' => $googleUser->name,
-                'email' => $googleUser->email,
-                'google_id' => $googleUser->id,
-                'password' => Hash::make(Str::random(24)),
-                'email_verified_at' => now(),
-            ]);
+        if (! data_get($googleUser, 'user.email_verified')) {
+            return $this->loginFailed();
         }
 
-        Auth::login($user, true);
+        Auth::login($this->resolveUser($googleUser), remember: true);
+        $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));
+    }
+
+    private function resolveUser(GoogleUser $googleUser): User
+    {
+        $user = User::query()->where('google_id', $googleUser->getId())->first();
+
+        if ($user) {
+            return $user;
+        }
+
+        $user = User::query()->firstOrNew(
+            ['email' => $googleUser->getEmail()],
+            ['name' => $googleUser->getName()],
+        );
+
+        // Akun yang emailnya belum terverifikasi bisa saja didaftarkan orang lain.
+        // Kata sandinya dibuang supaya pendaftar itu tidak ikut memiliki akses.
+        if (! $user->hasVerifiedEmail()) {
+            $user->forceFill(['password' => null, 'email_verified_at' => now()]);
+        }
+
+        $user->forceFill(['google_id' => $googleUser->getId()])->save();
+
+        return $user;
+    }
+
+    private function loginFailed(): RedirectResponse
+    {
+        return redirect()->route('login')->withErrors(['email' => 'Login dengan Google gagal. Silakan coba lagi.']);
     }
 }

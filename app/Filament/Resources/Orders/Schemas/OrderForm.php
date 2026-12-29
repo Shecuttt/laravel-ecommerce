@@ -2,10 +2,14 @@
 
 namespace App\Filament\Resources\Orders\Schemas;
 
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
+use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
+use App\Models\Order;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
 class OrderForm
@@ -14,57 +18,43 @@ class OrderForm
     {
         return $schema
             ->components([
-                Select::make('user_id')
-                    ->relationship('user', 'name')
-                    ->required()
-                    ->searchable(),
-                TextInput::make('total_amount')
-                    ->required()
-                    ->numeric()
-                    ->prefix('$'),
                 Select::make('status')
-                    ->options([
-                        'pending' => 'Pending',
-                        'processing' => 'Processing',
-                        'shipped' => 'Shipped',
-                        'delivered' => 'Delivered',
-                        'cancelled' => 'Cancelled',
-                    ])
-                    ->required()
-                    ->default('pending'),
-                Textarea::make('shipping_address')
-                    ->required()
-                    ->columnSpanFull(),
+                    ->options(fn (Order $record): array => collect([$record->status, ...$record->status->nextStatuses()])
+                        ->mapWithKeys(fn (OrderStatus $status) => [$status->value => $status->getLabel()])
+                        ->all())
+                    ->helperText('Membatalkan pesanan mengembalikan stok produknya.')
+                    ->selectablePlaceholder(false)
+                    ->required(),
                 Select::make('payment_status')
-                    ->options([
-                        'pending' => 'Pending',
-                        'paid' => 'Paid',
-                        'failed' => 'Failed',
-                    ])
+                    ->label('Status pembayaran')
+                    ->options(PaymentStatus::class)
+                    ->selectablePlaceholder(false)
+                    ->required(),
+                TextInput::make('recipient_name')
+                    ->label('Penerima')
                     ->required()
-                    ->default('pending'),
-                
-                Repeater::make('items')
-                    ->relationship('items')
+                    ->maxLength(255),
+                TextInput::make('phone')
+                    ->label('Nomor HP')
+                    ->tel()
+                    ->maxLength(20),
+                Textarea::make('shipping_address')
+                    ->label('Alamat pengiriman')
+                    ->required()
+                    ->maxLength(500)
+                    ->columnSpanFull(),
+                RepeatableEntry::make('items')
+                    ->label('Produk')
                     ->schema([
-                        Select::make('product_id')
-                            ->relationship('product', 'name')
-                            ->required()
-                            ->reactive()
-                            ->afterStateUpdated(fn ($state, callable $set) => $set('unit_price', \App\Models\Product::find($state)?->price ?? 0)),
-                        TextInput::make('quantity')
-                            ->numeric()
-                            ->required()
-                            ->default(1)
-                            ->reactive()
-                            ->afterStateUpdated(fn ($state, callable $set, callable $get) => $set('total', $state * $get('unit_price'))),
-                        TextInput::make('unit_price')
-                            ->numeric()
-                            ->required()
-                            ->prefix('$'),
+                        TextEntry::make('product_name')->label('Nama'),
+                        TextEntry::make('quantity')->label('Jumlah'),
+                        TextEntry::make('unit_price')->label('Harga satuan')->money('IDR', decimalPlaces: 0),
                     ])
                     ->columns(3)
                     ->columnSpanFull(),
+                TextEntry::make('total_amount')
+                    ->label('Total')
+                    ->money('IDR', decimalPlaces: 0),
             ]);
     }
 }

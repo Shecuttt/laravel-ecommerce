@@ -17,13 +17,8 @@
     <body class="font-sans antialiased text-foreground h-full bg-background">
         <div class="min-h-screen flex">
             <!-- Left Side: Visual/Branding (hidden on mobile) -->
-            <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden items-center justify-center bg-primary">
-                <!-- Decorative background gradients -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-primary via-primary/95 to-primary/80 opacity-95 z-0"></div>
-                <div class="absolute -top-40 -left-40 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-                <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-
-                <div class="relative z-10 max-w-md text-center px-8">
+            <div class="hidden lg:flex lg:w-1/2 items-center justify-center bg-primary">
+                <div class="max-w-md text-center px-8">
                     <a href="/" class="inline-flex items-center space-x-2 text-3xl font-extrabold tracking-tight text-white mb-6">
                         <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-primary font-extrabold text-lg shadow-md">
                             A
@@ -31,17 +26,13 @@
                         <span class="text-2xl font-bold tracking-tight text-white">ambilidis</span>
                     </a>
                     <h2 class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl">
-                        Gaya Hidup Terbaik.
+                        Belanja dapur, diantar ke rumah
                     </h2>
                     <p class="mt-4 text-lg text-primary-foreground/85">
-                        Bergabunglah dengan komunitas pembeli pilihan kami dan dapatkan akses ke produk eksklusif, penawaran khusus, dan pengiriman prioritas.
+                        Masuk untuk memesan dan memantau status pesanan Anda.
                     </p>
                     <div class="mt-8 flex justify-center space-x-6 text-primary-foreground/60 text-sm font-semibold">
                         <a href="{{ route('products') }}" class="hover:text-white transition-colors">Lihat Produk</a>
-                        <span>&bull;</span>
-                        <a href="#" class="hover:text-white transition-colors">Pembayaran Aman</a>
-                        <span>&bull;</span>
-                        <a href="#" class="hover:text-white transition-colors">Layanan 24/7</a>
                     </div>
                 </div>
             </div>
@@ -52,7 +43,7 @@
                     <!-- Mobile Logo -->
                     <div class="flex lg:hidden justify-center mb-6">
                         <a href="/" class="inline-flex items-center space-x-2">
-                            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-extrabold text-sm shadow-sm">
+                            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-extrabold text-sm shadow-xs">
                                 A
                             </div>
                             <span class="text-xl font-bold tracking-tight text-foreground">ambilidis</span>
